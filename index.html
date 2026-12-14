@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>When Time Finds You — A Seoul Cinematic Journey</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF8F5',
+            warmPaper: '#F5F2EC',
+            blushCard: '#EAE0DC',
+            sand: '#EBE4D8',
+            wine: '#5B2333',
+            roseMuted: '#8C6268',
+            bronze: '#A68A56',
+            ink: '#222222',
+            slateCopy: '#555555',
+            stoneMuted: '#6E675F'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'Playfair Display', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #F5F2EC;
+      color: #222222;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Hero floating cherry blossom petals */
+    @keyframes floatPetal {
+      0% {
+        transform: translate3d(0, -10%, 0) rotate(0deg) scale(0.9);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.78;
+      }
+      85% {
+        opacity: 0.65;
+      }
+      100% {
+        transform: translate3d(90px, 108vh, 0) rotate(320deg) scale(1.05);
+        opacity: 0;
+      }
+    }
+
+    .petal {
+      position: absolute;
+      top: -40px;
+      pointer-events: none;
+      border-radius: 150% 0 150% 0;
+      background: linear-gradient(135deg, rgba(255, 224, 232, 0.9), rgba(236, 174, 190, 0.55));
+      box-shadow: 0 2px 8px rgba(255, 192, 203, 0.25);
+      animation: floatPetal linear infinite;
+    }
+
+    /* Scroll reveal transitions */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 3D Poster Tilt Card */
+    .poster-stage {
+      perspective: 1100px;
+    }
+
+    .poster-card {
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease-out, box-shadow 0.35s ease;
+    }
+
+    /* Stardust shimmer animation */
+    @keyframes twinkleDust {
+      0%, 100% { opacity: 0.25; transform: scale(0.85); }
+      50% { opacity: 0.95; transform: scale(1.25); }
+    }
+
+    .stardust-dot {
+      position: absolute;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #FFF8E7 0%, rgba(235, 198, 130, 0) 70%);
+      pointer-events: none;
+      animation: twinkleDust 3.4s ease-in-out infinite;
+    }
+
+    /* Timeline connecting track line */
+    .timeline-track::before {
+      content: "";
+      position: absolute;
+      top: 15px;
+      left: 7.14%;
+      right: 7.14%;
+      height: 1.5px;
+      background-color: #A68A56;
+      z-index: 0;
+    }
+
+    @media (max-width: 767px) {
+      .timeline-track::before {
+        top: 15px;
+        bottom: 28px;
+        left: 15px;
+        right: auto;
+        width: 1.5px;
+        height: auto;
+      }
+    }
+
+    /* Subtle pulse ring on hover */
+    .node-btn:hover .outer-ring,
+    .node-btn.active .outer-ring {
+      transform: scale(1.22);
+      background-color: #5B2333;
+      box-shadow: 0 0 0 6px rgba(91, 35, 51, 0.12);
+    }
+
+    .node-btn:hover .inner-dot,
+    .node-btn.active .inner-dot {
+      background-color: #FAF8F5;
+    }
+
+    /* Modal transitions */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-panel {
+      transform: translateY(14px) scale(0.985);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .modal-backdrop.is-open .modal-panel {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Image fade transition */
+    .gallery-image-fade {
+      animation: imageFade 0.35s ease;
+    }
+
+    @keyframes imageFade {
+      from { opacity: 0.35; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-wine selection:text-cream">
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 00: FULL-BLEED HERO COVER (8b4f7c1f75c59e2533d61df1e06de4f5.png) -->
+  <!-- ===================================================================== -->
+  <section id="heroCover" class="relative w-full aspect-[16/9] min-h-[460px] max-h-[96vh] flex flex-col justify-between overflow-hidden bg-[#2A2124] text-cream select-none">
+    
+    <!-- Background Image with subtle mouse-parallax -->
+    <div id="heroParallaxBg" class="absolute inset-[-14px] transition-transform duration-300 ease-out">
+      <img 
+        id="heroCoverImg"
+        src="8b4f7c1f75c59e2533d61df1e06de4f5.png" 
+        alt="When Time Finds You — A Seoul Cinematic Journey" 
+        class="w-full h-full object-cover object-center"
+        onerror="this.style.display='none'; document.getElementById('heroFallbackArt').classList.remove('hidden'); document.getElementById('heroFallbackText').classList.remove('hidden');"
+      />
+      <!-- Atmospheric fallback artwork if local file isn't in same folder yet -->
+      <div id="heroFallbackArt" class="hidden w-full h-full bg-gradient-to-br from-[#3C2830] via-[#7A545B] to-[#C89B8C]">
+        <div class="absolute inset-0 bg-gradient-to-r from-[#1E1518]/70 via-[#1E1518]/25 to-transparent"></div>
+      </div>
+    </div>
+
+    <!-- Floating Cherry Blossom Petals Layer -->
+    <div id="petalsContainer" class="absolute inset-0 overflow-hidden pointer-events-none z-10"></div>
+
+    <!-- Interactive Navigation Hotspots aligned over the baked-in top bar (image loaded) -->
+    <nav id="heroHotspotNav" aria-label="Primary Navigation" class="relative z-20 w-full h-full">
+      <!-- Top-Left Brand Hotspot ("A SEOUL CINEMATIC JOURNEY") -->
+      <a 
+        href="#heroCover" 
+        aria-label="A Seoul Cinematic Journey"
+        class="hidden md:block absolute top-[3.5%] left-[4.2%] w-[21%] h-[5.5%] rounded-full hover:bg-white/10 transition-colors">
+      </a>
+
+      <!-- Top-Right Navigation Link Hotspots ("THE STORY", "THE JOURNEY", "SEVEN LOCATIONS", "FIELD NOTES") -->
+      <a 
+        href="#the-story" 
+        aria-label="The Story"
+        title="Jump to The Story"
+        class="hidden md:block absolute top-[3.5%] left-[61.8%] w-[7.8%] h-[5.5%] rounded-full hover:bg-white/15 hover:ring-1 hover:ring-cream/40 transition-all">
+      </a>
+      <a 
+        href="#the-characters" 
+        aria-label="The Journey"
+        title="Jump to Characters & Journey"
+        class="hidden md:block absolute top-[3.5%] left-[70.2%] w-[8.5%] h-[5.5%] rounded-full hover:bg-white/15 hover:ring-1 hover:ring-cream/40 transition-all">
+      </a>
+      <a 
+        href="#seven-locations" 
+        aria-label="Seven Locations"
+        title="Jump to Seven Locations Timeline"
+        class="hidden md:block absolute top-[3.5%] left-[79.4%] w-[10.8%] h-[5.5%] rounded-full hover:bg-white/15 hover:ring-1 hover:ring-cream/40 transition-all">
+      </a>
+      <button 
+        type="button"
+        onclick="openModal(0)" 
+        aria-label="Field Notes"
+        title="Open Scene Field Notes"
+        class="hidden md:block absolute top-[3.5%] left-[90.6%] w-[8.2%] h-[5.5%] rounded-full hover:bg-white/15 hover:ring-1 hover:ring-cream/40 transition-all cursor-pointer">
+      </button>
+
+      <!-- Interactive Pill Hotspot over baked-in "ENTER THE STORY ->" button -->
+      <a 
+        href="#the-story" 
+        aria-label="Enter The Story"
+        class="hidden md:flex items-center justify-center absolute top-[76.2%] left-[16.9%] w-[21.4%] h-[8.4%] rounded-full border border-transparent hover:border-cream/85 hover:bg-cream/15 hover:shadow-[0_0_28px_rgba(250,248,245,0.4)] transition-all duration-300 group">
+        <span class="sr-only">Enter the Story</span>
+      </a>
+
+      <!-- Mobile Quick Action Bar (only visible on small screens < md where hotspots are tiny) -->
+      <div class="md:hidden absolute inset-x-0 bottom-4 px-4 flex items-center justify-center gap-2.5 z-30">
+        <a href="#the-story" class="px-4 py-2 rounded-full bg-[#1E1518]/75 backdrop-blur-md border border-cream/50 text-[11px] tracking-[0.18em] uppercase text-cream">
+          Enter Story &rarr;
+        </a>
+        <a href="#seven-locations" class="px-4 py-2 rounded-full bg-cream/90 text-[11px] tracking-[0.18em] uppercase text-wine font-medium">
+          7 Locations
+        </a>
+      </div>
+    </nav>
+
+    <!-- Fallback Typography Layer (Shown automatically only if local 8b4f7c1f75c59e2533d61df1e06de4f5.png is missing) -->
+    <div id="heroFallbackText" class="hidden absolute inset-0 z-20 flex flex-col justify-between p-6 sm:p-12 lg:p-16">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <span class="font-serif text-xs sm:text-[13px] tracking-[0.24em] uppercase text-cream/95">A SEOUL CINEMATIC JOURNEY</span>
+        <div class="flex flex-wrap items-center gap-5 sm:gap-8 text-[11px] sm:text-xs tracking-[0.2em] uppercase text-cream/90">
+          <a href="#the-story" class="hover:text-white">THE STORY</a>
+          <a href="#the-characters" class="hover:text-white">THE JOURNEY</a>
+          <a href="#seven-locations" class="hover:text-white">SEVEN LOCATIONS</a>
+          <button onclick="openModal(0)" class="hover:text-white uppercase cursor-pointer">FIELD NOTES</button>
+        </div>
+      </div>
+      <div class="my-auto max-w-xl">
+        <h1 class="font-serif text-5xl sm:text-7xl lg:text-[84px] font-normal leading-[0.98] text-cream">
+          <span class="italic">W</span>hen Time<br><span class="pl-6 inline-block">Finds You</span>
+        </h1>
+        <p class="mt-5 font-serif italic text-lg sm:text-[22px] text-cream/95">
+          He remembers everything. She remembers nothing.
+        </p>
+        <a href="#the-story" class="mt-7 inline-flex items-center gap-3 px-8 py-3.5 rounded-full border border-cream/80 bg-[#23181B]/40 hover:bg-cream hover:text-wine text-xs tracking-[0.22em] uppercase text-cream transition-all">
+          <span>ENTER THE STORY</span><span>&rarr;</span>
+        </a>
+      </div>
+      <div class="text-center text-[10px] tracking-[0.25em] uppercase text-cream/70">
+        Place 8b4f7c1f75c59e2533d61df1e06de4f5.png in the same folder as index.html
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 01: THE STORY (Vertical Poster: a45843d874c4fe8a44cae6696bbf89b7.jpg) -->
+  <!-- ===================================================================== -->
+  <section id="the-story" class="w-full bg-warmPaper py-20 sm:py-28 lg:py-32 border-b border-[#E7E0D4]">
+    <div class="w-full max-w-[1280px] mx-auto px-6 sm:px-12 lg:px-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+        
+        <!-- Left Column: Editorial Title, Blush Narrative Card & 3-Column Metadata -->
+        <div class="lg:col-span-7 reveal-on-scroll">
+          <h2 class="font-serif text-4xl sm:text-5xl lg:text-[62px] font-normal leading-[1.06] tracking-[-0.015em] text-ink mb-8 sm:mb-10">
+            A love story caught<br>
+            between two eras.
+          </h2>
+
+          <!-- Soft Blush-Taupe Story Box (#EAE0DC) -->
+          <div class="bg-blushCard rounded-3xl p-7 sm:p-10 shadow-[0_2px_12px_rgba(91,35,51,0.04)] space-y-5 text-[15px] sm:text-[17px] leading-[1.72] text-ink/90">
+            <p>
+              Han Seo-yoon lives in modern Seoul, but she is haunted by dreams of a man she has never met. When Lee Yeon appears — a man from the Joseon Dynasty who remembers everything — the city begins to reveal a past she has forgotten.
+            </p>
+            <p>
+              Hundreds of years ago, they fell in love and were separated by fate. Seo-yoon returned to her own time with no memory of him. Lee Yeon never forgot. Now, through small clues hidden across Seoul, he hopes to help her remember before time takes him away again.
+            </p>
+          </div>
+
+          <!-- 3-Column Metadata Strip -->
+          <div class="mt-8 sm:mt-10 pt-6 border-t border-[#E2D9CE] grid grid-cols-1 sm:grid-cols-3 gap-6">
+            <div class="group p-2 -m-2 rounded-xl hover:bg-cream/80 transition-colors">
+              <div class="text-[10px] sm:text-[11px] font-semibold tracking-[0.2em] uppercase text-roseMuted mb-1.5">
+                GENRE
+              </div>
+              <div class="text-sm sm:text-[15px] text-slateCopy leading-snug">
+                Romantic fantasy &middot;<br class="hidden sm:inline"> Mystery
+              </div>
+            </div>
+
+            <div class="group p-2 -m-2 rounded-xl hover:bg-cream/80 transition-colors">
+              <div class="text-[10px] sm:text-[11px] font-semibold tracking-[0.2em] uppercase text-roseMuted mb-1.5">
+                TIMELINE
+              </div>
+              <div class="text-sm sm:text-[15px] text-slateCopy leading-snug">
+                Joseon &amp; present-day<br class="hidden sm:inline"> Seoul
+              </div>
+            </div>
+
+            <div class="group p-2 -m-2 rounded-xl hover:bg-cream/80 transition-colors">
+              <div class="text-[10px] sm:text-[11px] font-semibold tracking-[0.2em] uppercase text-roseMuted mb-1.5">
+                CORE THEMES
+              </div>
+              <div class="text-sm sm:text-[15px] text-slateCopy leading-snug">
+                Memory &middot; Destiny &middot;<br class="hidden sm:inline"> Reunion
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Vertical Poster Frame (a45843d874c4fe8a44cae6696bbf89b7_2.jpg) -->
+        <div class="lg:col-span-5 reveal-on-scroll poster-stage flex justify-center lg:justify-end">
+          <div 
+            id="storyPosterCard" 
+            class="poster-card relative w-full max-w-[420px] aspect-[3/4] rounded-2xl overflow-hidden shadow-[0_24px_50px_rgba(34,24,20,0.16)] bg-[#2A2630] cursor-pointer group"
+            onclick="openModal(5)"
+            title="Click to explore Deoksugung Stone Wall Road scene">
+            
+            <img 
+              id="verticalPosterImg"
+              src="poster.png" 
+              alt="When Time Finds You — Official Film Poster" 
+              class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+              onerror="if(!this.dataset.step){this.dataset.step='1';this.src='a45843d874c4fe8a44cae6696bbf89b7_2.png';}else if(this.dataset.step==='1'){this.dataset.step='2';this.src='a45843d874c4fe8a44cae6696bbf89b7.png';}else if(this.dataset.step==='2'){this.dataset.step='3';this.src='poster.jpg';}else{this.onerror=null;this.src='https://images.unsplash.com/photo-1590559899731-a382839e5549?auto=format&fit=crop&w=900&q=85';}"
+            />
+
+            <!-- Direct Hover Replace Photo Button -->
+            <label 
+              onclick="event.stopPropagation()" 
+              class="absolute top-3.5 right-3.5 z-20 px-3 py-1.5 rounded-full bg-[#1A1518]/75 hover:bg-wine text-cream text-[10px] tracking-[0.14em] uppercase backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer shadow-sm">
+              Replace Photo
+              <input type="file" accept="image/*" class="hidden" onchange="replaceSingleCastOrPoster(event, 'verticalPosterImg')" />
+            </label>
+
+            <!-- Interactive Golden Stardust Particles along the center time-rift -->
+            <div class="stardust-dot w-2 h-2 top-[28%] left-[48%]" style="animation-delay: 0s;"></div>
+            <div class="stardust-dot w-3 h-3 top-[42%] left-[51%]" style="animation-delay: 0.9s;"></div>
+            <div class="stardust-dot w-2.5 h-2.5 top-[56%] left-[47%]" style="animation-delay: 1.7s;"></div>
+            <div class="stardust-dot w-2 h-2 top-[68%] left-[50%]" style="animation-delay: 2.3s;"></div>
+
+            <!-- Subtle Hover Caption Pill -->
+            <div class="absolute bottom-4 inset-x-4 px-4 py-2.5 rounded-xl bg-[#1A1518]/75 backdrop-blur-md text-cream flex items-center justify-between opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+              <span class="text-[11px] tracking-[0.14em] uppercase">Deoksugung Stone Wall</span>
+              <span class="text-xs text-bronze">Inspect Scene &rarr;</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 02: CHARACTERS (20a07760766b78dda0d89363c7cbed38_2.jpg & 18285fae73676905c62b0b331085d82a_2.jpg) -->
+  <!-- ===================================================================== -->
+  <section id="the-characters" class="w-full bg-warmPaper py-20 sm:py-28 border-b border-[#E7E0D4]">
+    <div class="w-full max-w-[1280px] mx-auto px-6 sm:px-12 lg:px-16">
+      
+      <!-- Section Heading -->
+      <div class="mb-12 sm:mb-14 reveal-on-scroll">
+        <h2 class="font-serif text-4xl sm:text-5xl lg:text-[62px] font-normal leading-[1.08] tracking-[-0.015em] text-ink">
+          Two people.<br>
+          One unfinished promise.
+        </h2>
+      </div>
+
+      <!-- Two Stacked Horizontal Character Cards -->
+      <div class="space-y-6 sm:space-y-8">
+        
+        <!-- Character Card 01: Han Seo-yoon (20a07760766b78dda0d89363c7cbed38_2.jpg) -->
+        <article class="reveal-on-scroll group bg-cream rounded-2xl p-5 sm:p-7 lg:p-8 shadow-[0_4px_20px_rgba(34,28,24,0.035)] hover:shadow-[0_14px_36px_rgba(91,35,51,0.08)] transition-all duration-300 border border-[#ECE5D9]">
+          <div class="flex flex-col md:flex-row items-start md:items-center gap-6 sm:gap-9">
+            
+            <!-- Rounded Portrait Frame -->
+            <div class="w-full md:w-[300px] lg:w-[330px] h-[230px] sm:h-[250px] rounded-[28px] overflow-hidden bg-sand shrink-0 relative group/portrait">
+              <img 
+                id="heroinePortraitImg"
+                src="woman.png" 
+                alt="Han Seo-yoon (한서윤)" 
+                class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                onerror="if(!this.dataset.step){this.dataset.step='1';this.src='20a07760766b78dda0d89363c7cbed38_2.png';}else if(this.dataset.step==='1'){this.dataset.step='2';this.src='20a07760766b78dda0d89363c7cbed38.png';}else if(this.dataset.step==='2'){this.dataset.step='3';this.src='woman.jpg';}else{this.onerror=null;this.src='https://images.unsplash.com/photo-1548115184-bc6544d06a58?auto=format&fit=crop&w=800&q=85';}"
+              />
+              <label class="absolute bottom-3 right-3 z-20 px-2.5 py-1 rounded-full bg-[#1A1518]/75 hover:bg-wine text-cream text-[10px] tracking-[0.12em] uppercase backdrop-blur-md opacity-0 group-hover/portrait:opacity-100 transition-opacity cursor-pointer">
+                Replace Photo
+                <input type="file" accept="image/*" class="hidden" onchange="replaceSingleCastOrPoster(event, 'heroinePortraitImg')" />
+              </label>
+            </div>
+
+            <!-- Character Bio & Interactive Memory Note -->
+            <div class="flex-1 py-1">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="text-[11px] font-semibold tracking-[0.2em] uppercase text-bronze">
+                  01 — THE WOMAN
+                </span>
+                <button 
+                  type="button"
+                  onclick="toggleCharacterQuote('seoyoonQuote', this)"
+                  class="text-[11px] tracking-[0.12em] uppercase text-roseMuted hover:text-wine border border-[#E2D9CE] hover:border-wine/40 rounded-full px-3 py-1 transition-colors cursor-pointer">
+                  + Memory Fragment
+                </button>
+              </div>
+
+              <h3 class="text-2xl sm:text-[32px] font-normal text-ink tracking-[-0.01em]">
+                Han Seo-yoon
+              </h3>
+              <p class="text-sm text-roseMuted font-medium mt-0.5 mb-4">
+                한서윤
+              </p>
+
+              <p class="text-sm sm:text-[16px] leading-[1.72] text-slateCopy max-w-2xl">
+                An art restoration researcher in modern Seoul. Independent and rational, she begins to question her own memories when a stranger seems to know her better than she knows herself.
+              </p>
+
+              <!-- Expandable Memory Fragment Quote -->
+              <div id="seoyoonQuote" class="hidden mt-4 pt-3.5 border-t border-[#ECE5D9] text-sm font-serif italic text-wine flex items-center justify-between gap-4">
+                <span>“Why does every palace courtyard feel like a place I have already walked through in another life?”</span>
+                <button onclick="openModal(0)" class="not-italic font-sans text-[11px] uppercase tracking-wider underline shrink-0 cursor-pointer">
+                  See Stop 01 &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Character Card 02: Lee Yeon (18285fae73676905c62b0b331085d82a_2.jpg) -->
+        <article class="reveal-on-scroll group bg-cream rounded-2xl p-5 sm:p-7 lg:p-8 shadow-[0_4px_20px_rgba(34,28,24,0.035)] hover:shadow-[0_14px_36px_rgba(91,35,51,0.08)] transition-all duration-300 border border-[#ECE5D9]">
+          <div class="flex flex-col md:flex-row items-start md:items-center gap-6 sm:gap-9">
+            
+            <!-- Rounded Portrait Frame -->
+            <div class="w-full md:w-[300px] lg:w-[330px] h-[230px] sm:h-[250px] rounded-[28px] overflow-hidden bg-sand shrink-0 relative group/portrait">
+              <img 
+                id="heroPortraitImg"
+                src="man.png" 
+                alt="Lee Yeon (이연)" 
+                class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                onerror="if(!this.dataset.step){this.dataset.step='1';this.src='18285fae73676905c62b0b331085d82a_2.png';}else if(this.dataset.step==='1'){this.dataset.step='2';this.src='18285fae73676905c62b0b331085d82a.png';}else if(this.dataset.step==='2'){this.dataset.step='3';this.src='man.jpg';}else{this.onerror=null;this.src='https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=800&q=85';}"
+              />
+              <label class="absolute bottom-3 right-3 z-20 px-2.5 py-1 rounded-full bg-[#1A1518]/75 hover:bg-wine text-cream text-[10px] tracking-[0.12em] uppercase backdrop-blur-md opacity-0 group-hover/portrait:opacity-100 transition-opacity cursor-pointer">
+                Replace Photo
+                <input type="file" accept="image/*" class="hidden" onchange="replaceSingleCastOrPoster(event, 'heroPortraitImg')" />
+              </label>
+            </div>
+
+            <!-- Character Bio & Interactive Memory Note -->
+            <div class="flex-1 py-1">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="text-[11px] font-semibold tracking-[0.2em] uppercase text-bronze">
+                  02 — THE MAN
+                </span>
+                <button 
+                  type="button"
+                  onclick="toggleCharacterQuote('leeyeonQuote', this)"
+                  class="text-[11px] tracking-[0.12em] uppercase text-roseMuted hover:text-wine border border-[#E2D9CE] hover:border-wine/40 rounded-full px-3 py-1 transition-colors cursor-pointer">
+                  + Memory Fragment
+                </button>
+              </div>
+
+              <h3 class="text-2xl sm:text-[32px] font-normal text-ink tracking-[-0.01em]">
+                Lee Yeon
+              </h3>
+              <p class="text-sm text-roseMuted font-medium mt-0.5 mb-4">
+                이연
+              </p>
+
+              <p class="text-sm sm:text-[16px] leading-[1.72] text-slateCopy max-w-2xl">
+                A crown prince from the Joseon era. Intelligent and reserved, he has crossed time carrying one thing that never changed: his promise to find her again.
+              </p>
+
+              <!-- Expandable Memory Fragment Quote -->
+              <div id="leeyeonQuote" class="hidden mt-4 pt-3.5 border-t border-[#ECE5D9] text-sm font-serif italic text-wine flex items-center justify-between gap-4">
+                <span>“Even if centuries stand between us, I will follow every lantern in Seoul until you remember my name.”</span>
+                <button onclick="openModal(6)" class="not-italic font-sans text-[11px] uppercase tracking-wider underline shrink-0 cursor-pointer">
+                  See Stop 07 &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 03: THE JOURNEY — 7-STOP INTERACTIVE TIMELINE                 -->
+  <!-- ===================================================================== -->
+  <main id="seven-locations" class="w-full bg-cream">
+    <div class="w-full max-w-[1280px] mx-auto px-6 sm:px-12 lg:px-16 pt-20 sm:pt-24 pb-20 flex-1 flex flex-col justify-center">
+      
+      <!-- Top Section: Eyebrow + Two-Column Editorial Header -->
+      <header class="mb-12 sm:mb-16 reveal-on-scroll">
+        <div class="flex items-center justify-between mb-4">
+          <p class="text-[11px] sm:text-xs font-medium tracking-[0.22em] uppercase text-roseMuted">
+            03 / THE JOURNEY
+          </p>
+          <!-- Subtle interactive customize toggle -->
+          <button 
+            id="toggleCustomizeBtn"
+            onclick="toggleEditorDrawer()"
+            class="text-[11px] tracking-[0.12em] uppercase text-stoneMuted hover:text-wine transition-colors flex items-center gap-1.5 py-1.5 px-3 rounded-full border border-transparent hover:border-[#DCD4C6]"
+            title="Customize photos and captions">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125" />
+            </svg>
+            <span>Edit Stills &amp; Notes</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
+          <!-- Headline -->
+          <div class="lg:col-span-5">
+            <h2 class="text-4xl sm:text-5xl lg:text-[54px] font-normal tracking-[-0.025em] leading-[1.08] text-ink">
+              Seven places.<br>
+              One city of<br>
+              memories.
+            </h2>
+          </div>
+
+          <!-- Lead Paragraph -->
+          <div class="lg:col-span-6 lg:col-start-6 pb-1">
+            <p class="text-base sm:text-[18px] leading-[1.65] text-slateCopy font-normal max-w-[520px]">
+              A proposed cinematic route through Seoul, connecting royal heritage, old neighborhoods and the rhythm of the modern city.
+            </p>
+          </div>
+        </div>
+      </header>
+
+      <!-- Timeline Container (Matches reference sand/beige card) -->
+      <section aria-label="Cinematic Route Timeline" class="reveal-on-scroll relative bg-sand rounded-lg px-6 sm:px-10 lg:px-14 pt-12 sm:pt-16 pb-8 sm:pb-10 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+        
+        <!-- Top-Right Location Badge -->
+        <div class="flex justify-between items-center sm:block">
+          <span class="text-[10px] tracking-[0.18em] uppercase text-wine/80 font-medium sm:hidden">
+            Tap any point to explore
+          </span>
+          <div class="sm:absolute sm:top-5 sm:right-7 text-[10px] sm:text-[11px] tracking-[0.2em] uppercase text-stoneMuted font-medium">
+            SEOUL &bull; SOUTH KOREA
+          </div>
+        </div>
+
+        <!-- 7 Interactive Nodes Track -->
+        <div id="timelineTrack" class="timeline-track relative mt-8 sm:mt-6 mb-10 sm:mb-12 flex flex-col md:flex-row justify-between items-start md:items-center gap-6 md:gap-0">
+          <!-- Nodes injected dynamically by JS -->
+        </div>
+
+        <!-- Bottom-Left Footnote -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2">
+          <p class="text-[11px] sm:text-xs text-stoneMuted leading-relaxed">
+            Route concept only — not a turn-by-turn walking itinerary. Locations are proposed settings for this fictional film.
+          </p>
+          <span class="hidden sm:inline-block text-[11px] text-roseMuted tracking-wide">
+            Click any point to view scene stills &rarr;
+          </span>
+        </div>
+      </section>
+
+      <!-- Editorial Footer -->
+      <footer class="mt-14 pt-6 border-t border-[#E6DFD3] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stoneMuted">
+        <span class="font-serif italic text-sm text-ink">When Time Finds You — A Seoul Cinematic Journey</span>
+        <a href="#heroCover" class="tracking-[0.15em] uppercase hover:text-wine transition-colors">Back to Top &uarr;</a>
+      </footer>
+
+    </div>
+  </main>
+
+  <!-- Lightbox / Gallery Modal Overlay -->
+  <div 
+    id="galleryModal" 
+    class="modal-backdrop fixed inset-0 z-50 bg-[#1B1715]/75 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 md:p-10"
+    role="dialog" 
+    aria-modal="true" 
+    aria-labelledby="modalPlaceTitle"
+    onclick="handleBackdropClick(event)">
+    
+    <div class="modal-panel relative w-full max-w-[1040px] max-h-[92vh] bg-cream rounded-xl overflow-hidden shadow-2xl flex flex-col lg:grid lg:grid-cols-12">
+      
+      <!-- Close Button (Top Right) -->
+      <button 
+        onclick="closeModal()" 
+        aria-label="Close gallery"
+        class="absolute top-3.5 right-3.5 z-30 w-9 h-9 rounded-full bg-cream/90 lg:bg-transparent hover:bg-sand text-ink hover:text-wine flex items-center justify-center transition-colors shadow-sm lg:shadow-none">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Left / Top: Multi-Image Gallery Viewer -->
+      <div class="lg:col-span-7 bg-[#161413] flex flex-col justify-between select-none">
+        
+        <!-- Main Still Stage -->
+        <div class="relative w-full h-[260px] sm:h-[360px] lg:h-[430px] overflow-hidden bg-[#11100F] group">
+          <img 
+            id="modalMainImage" 
+            src="" 
+            alt="" 
+            class="w-full h-full object-cover transition-opacity duration-300"
+            onerror="this.src='https://placehold.co/900x600/2A2522/EBE4D8?text=Seoul+Film+Still'"
+          />
+
+          <!-- Subtle Film Frame Index Pill -->
+          <div id="modalImageCounter" class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-md bg-black/55 backdrop-blur-xs text-[11px] tracking-[0.15em] uppercase text-cream/90">
+            STILL 01 / 03
+          </div>
+
+          <!-- Previous / Next Image Controls -->
+          <button 
+            onclick="stepPhoto(-1)" 
+            aria-label="Previous photograph"
+            class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-cream/90 hover:bg-cream text-wine flex items-center justify-center shadow-md transition-transform active:scale-95">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+            </svg>
+          </button>
+
+          <button 
+            onclick="stepPhoto(1)" 
+            aria-label="Next photograph"
+            class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-cream/90 hover:bg-cream text-wine flex items-center justify-center shadow-md transition-transform active:scale-95">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Clickable Thumbnail Strip -->
+        <div class="px-4 sm:px-6 py-3.5 bg-[#12100F] border-t border-white/10 flex items-center justify-between gap-3">
+          <div id="modalThumbnails" class="flex items-center gap-2.5 overflow-x-auto py-0.5">
+            <!-- Thumbnails populated dynamically -->
+          </div>
+          <span class="hidden sm:inline text-[11px] text-white/45 tracking-wider uppercase shrink-0">
+            Use &larr; &rarr; keys
+          </span>
+        </div>
+      </div>
+
+      <!-- Right / Bottom: Editorial Story & Dynamic Caption Panel -->
+      <div class="lg:col-span-5 p-6 sm:p-8 lg:p-9 flex flex-col justify-between overflow-y-auto bg-cream">
+        <div>
+          <!-- Eyebrow -->
+          <div id="modalSceneEyebrow" class="text-[11px] font-medium tracking-[0.2em] uppercase text-bronze mb-2">
+            STOP 01 &bull; ROYAL HERITAGE
+          </div>
+
+          <!-- Place Title -->
+          <h2 id="modalPlaceTitle" class="text-2xl sm:text-[30px] font-normal tracking-[-0.015em] text-wine leading-tight mb-5">
+            01 — Gyeongbokgung
+          </h2>
+
+          <!-- Dynamic Photo-Specific Caption Box -->
+          <div class="bg-sand/70 rounded-lg p-3.5 sm:p-4 mb-5 border-l-[3px] border-wine">
+            <div class="text-[10px] uppercase tracking-[0.16em] text-roseMuted font-medium mb-1">
+              Frame Note
+            </div>
+            <p id="modalPhotoCaption" class="font-serif italic text-base sm:text-[17px] leading-snug text-ink">
+              Morning light crossing the quiet stone courtyard before the city wakes.
+            </p>
+          </div>
+
+          <!-- Narrative Scene Story -->
+          <div class="space-y-3">
+            <p id="modalSceneStory" class="text-sm sm:text-[15px] leading-[1.72] text-slateCopy">
+              The journey opens inside the grand northern palace. Vast granite courtyards and timber eaves establish a sense of stillness against the distant peaks of Mount Bugaksan.
+            </p>
+            <p id="modalAtmosphereNote" class="text-xs text-stoneMuted pt-1">
+              <span class="font-medium text-ink">Atmosphere:</span> Early dawn, crisp air, long architectural shadows.
+            </p>
+          </div>
+        </div>
+
+        <!-- Bottom Location Quick-Switcher -->
+        <div class="mt-8 pt-4 border-t border-[#E3DDD2] flex items-center justify-between gap-2">
+          <button 
+            onclick="stepLocation(-1)" 
+            class="inline-flex items-center gap-1.5 text-xs font-medium tracking-wide text-stoneMuted hover:text-wine py-2 px-2.5 rounded-lg hover:bg-sand/60 transition-colors">
+            <span>&larr;</span>
+            <span>Previous Location</span>
+          </button>
+
+          <span id="modalStopIndicator" class="text-[11px] tracking-[0.15em] text-stoneMuted">
+            01 / 07
+          </span>
+
+          <button 
+            onclick="stepLocation(1)" 
+            class="inline-flex items-center gap-1.5 text-xs font-medium tracking-wide text-wine hover:text-ink py-2 px-2.5 rounded-lg hover:bg-sand/60 transition-colors">
+            <span>Next Location</span>
+            <span>&rarr;</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Optional Content Customizer Drawer (Allows user to replace image URLs or captions live) -->
+  <div 
+    id="editorDrawer" 
+    class="fixed inset-y-0 right-0 z-50 w-full max-w-md bg-cream border-l border-[#DFD8CC] shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-6 border-b border-[#E3DDD2] flex items-center justify-between bg-sand/50">
+      <div>
+        <p class="text-[10px] tracking-[0.2em] uppercase text-roseMuted">Content Studio</p>
+        <h3 class="text-lg font-medium text-ink">Customize Stills &amp; Cast Photos</h3>
+      </div>
+      <button onclick="toggleEditorDrawer()" class="p-2 rounded-full hover:bg-sand text-ink" aria-label="Close editor">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="p-6 overflow-y-auto flex-1 space-y-5">
+      <!-- Batch Auto-Bind Local Folder / Multi-Select Utility -->
+      <div class="p-4 rounded-xl bg-sand/70 border border-[#DCD4C6] space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-wine">Quick Bind Local Photos</span>
+          <span id="batchBindStatus" class="text-[11px] text-roseMuted font-medium"></span>
+        </div>
+        <p class="text-xs text-slateCopy leading-relaxed">
+          Select all 25 local image files at once (<code>8b4f...png</code>, <code>a458...jpg</code>, <code>20a0...jpg</code>, <code>1828...jpg</code> &amp; the 21 location stills) to auto-match them by filename.
+        </p>
+        <input 
+          type="file" 
+          multiple 
+          accept="image/*" 
+          onchange="handleBatchLocalBind(event)" 
+          class="block w-full text-xs text-stoneMuted file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-medium file:bg-wine file:text-cream hover:file:bg-wine/90 cursor-pointer pt-1"
+        />
+      </div>
+
+      <div>
+        <label class="block text-xs uppercase tracking-wider text-stoneMuted mb-1.5">Select Location</label>
+        <select id="editorPlaceSelect" onchange="loadPlaceIntoEditor()" class="w-full rounded-lg border border-[#D6CEC0] bg-white px-3 py-2 text-sm text-ink focus:outline-none focus:border-wine">
+        </select>
+      </div>
+
+      <div>
+        <label class="block text-xs uppercase tracking-wider text-stoneMuted mb-1.5">Scene Description / Story</label>
+        <textarea id="editorStoryInput" rows="3" class="w-full rounded-lg border border-[#D6CEC0] bg-white px-3 py-2 text-sm text-ink focus:outline-none focus:border-wine"></textarea>
+      </div>
+
+      <div id="editorPhotosList" class="space-y-4">
+        <!-- 3 photo URL + caption inputs -->
+      </div>
+    </div>
+
+    <div class="p-5 border-t border-[#E3DDD2] bg-sand/40 flex items-center justify-between gap-3">
+      <button onclick="resetDefaultData()" class="text-xs text-stoneMuted hover:text-wine underline">
+        Reset Defaults
+      </button>
+      <div class="flex items-center gap-2">
+        <span id="saveToast" class="text-xs text-wine font-medium opacity-0 transition-opacity">Saved!</span>
+        <button onclick="exportStandaloneHtml()" class="px-3 py-2 rounded-lg border border-wine/40 text-wine text-xs font-medium tracking-wider uppercase hover:bg-wine/10 transition-colors">
+          Export HTML
+        </button>
+        <button onclick="saveEditorChanges()" class="px-4 py-2 rounded-lg bg-wine text-cream text-xs font-medium tracking-wider uppercase hover:bg-wine/90 transition-colors">
+          Apply Changes
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Complete 7-stop Seoul film route with user's exact narrative chapters & local image filenames
+    const DEFAULT_PLACES = [
+      {
+        id: "01",
+        name: "Gyeongbokgung",
+        subtitle: "STOP 01 • ROYAL HERITAGE",
+        atmosphere: "Bright afternoon sky, traditional hanbok silk, quiet palace colonnades.",
+        story: "While visiting Gyeongbokgung Palace for her research, Seo-yoon encounters a mysterious man dressed in traditional clothing. He calls her by name, even though she has never met him before. His sudden disappearance leaves her questioning whether this was a coincidence or a forgotten memory.",
+        photos: [
+          {
+            fileName: "02ad3a8cb6ae61eb2c36f7b4806e1692.jpg",
+            url: "02ad3a8cb6ae61eb2c36f7b4806e1692.jpg",
+            fallbackUrl: "https://images.unsplash.com/photo-1548115184-bc6544d06a58?auto=format&fit=crop&w=1200&q=85",
+            caption: "Frame 01 — Seo-yoon seated along the stone colonnade in silver-blue embroidered hanbok."
+          },
+          {
+            fileName: "439f869a950082cdc8b72cc855fa15cb.jpg",
+            url: "439f869a950082cdc8b72cc855fa15cb.jpg",
+            fallbackUrl: "https://images.unsplash.com/photo-1517154421773-0529f29ea451?auto=format&fit=crop&w=1200&q=85",
+            caption: "Frame 02 — Heungnyemun Gate towering beneath crisp summer clouds as figures pass across the courtyard."
+          },
+          {
+            fileName: "a65408f3d96bf4822a15d92d87215039.jpg",
+            url: "a65408f3d96bf4822a15d92d87215039.jpg",
+            fallbackUrl: "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1200&q=85",
+            caption: "Frame 03 — Geunjeongmun and Ilhwamun Gates, where the mysterious stranger vanishes behind the pillars."
+          }
+        ]
+      },
+      {
+        id: "02",
+        name: "Bukchon",
+        subtitle: "STOP 02 • HISTORIC ALLEYWAYS",
+        atmosphere: "Overcast afternoon, weathered timber gates, quiet courtyard pines.",
+        story: "Seo-yoon meets the mysterious man again in Bukchon Hanok Village. Although the neighborhood feels unfamiliar to him, he seems to recognize every corner. He leaves her a handwritten note, revealing that they once made a promise here. For the first time, Seo-yoon realizes that her dreams may be connected to a real past.",
+        photos: [
+          {
+            fileName: "1442b3b92a812f5d57529d37c4b0e617.jpg",
+            url: "1442b3b92a812f5d57529d37c4b0e617.jpg",
+            fallbackUrl: "https://images.unsplash.com/photo-1538485399081-7191377e8241?auto=format&fit=crop&w=1200&q=85",
+            caption: "Frame 01 — The wooden hanok doorway and mailbox where the handwritten note is left behind."
+          },
+          {
+            fileName: "83e03be8e72f870dd5e9d6c9c8671276.jpg",
+            url: "83e03be8e72f870dd5e9d6c9c8671276.jpg",
+            fallbackUrl: "https://images.unsplash.com/photo-1590559899731-a382839e5549?auto=format&fit=crop&w=1200&q=85",
+            caption: "Frame 02 — Sloping black-tiled roofs framing modern Seoul and Namsan Tower in the distance."
+          },
+          {
+            fileName: "13a273e15b242a9df3e482071059f836.jpg",
+            url: "13a273e15b242a9df3e482071059f836.jpg",
+            fallbackUrl: "https://images.unsplash.com/photo-1617653202545-931490e8d7e7?auto=format&fit=crop&w=1200&q=85",
+            caption: "Frame 03 — Inside the secluded hanok garden beside a gnarled pine tree and shoji sliding doors."
+          }
+        ]
+      },
+      {
+        id: "03",
+        name: "Ikseon-dong",
+        subtitle: "STOP 03 • HIDDEN COURTYARDS",
+        atmosphere: "Twilight blue hour, warm bamboo lanterns, tranquil koi pond.",
+        story: "Seo-yoon takes Yeon to a cozy café in Ikseon-dong to introduce him to modern Seoul. His curiosity about everyday technology creates several humorous moments between them. As they grow closer, Yeon asks whether she would remember him if he disappeared one day. She laughs it off, unaware that he is already running out of time.",
+        photos: [
+          {
+            fileName: "3986a6fa760f0fd6d50f2eb396cf1929.jpg",
+            url: "3986a6fa760f0fd6d50f2eb396cf1929.jpg",
+            fallbackUrl: "https://images.unsplash.com/photo-1534274988757-a28bf1a57c17?auto=format&fit=crop&w=1200&q=85",
+            caption: "Frame 01 — Narrow cobblestone alleyways under bare branches and string lights in Ikseon-dong."
+          },
+          {
+            fileName: "9341059cbba00fece4f47ec029cb6a12.jpg",
+            url: "9341059cbba00fece4f47ec029cb6a12.jpg",
+            fallbackUrl: "https://images.unsplash.com/photo-1578070181910-f1e514afdd08?auto=format&fit=crop&w=1200&q=85",
+            caption: "Frame 02 — Inside the warm wooden café where koi swim beneath a bamboo water spout."
+          },
+          {
+            fileName: "001d99610950dd53ea8af431257c3b43.jpg",
+            url: "001d99610950dd53ea8af431257c3b43.jpg",
+            fallbackUrl: "https://images.unsplash.com/photo-1548115184-bc6544d06a58?auto=format&fit=crop&w=1200&q=85",
+            caption: "Frame 03 — Stepping stones and glowing woven lanterns at Cheongsudang Bakery at dusk."
+          }
+        ]
+      },
+      {
+        id: "04",
+        name: "Cheonggyecheon",
+        subtitle: "STOP 04 • URBAN STREAM",
+        atmosphere: "Dusk reflections, shimmering water light projections, gentle current.",
+        story: "During an evening walk along Cheonggyecheon Stream, Seo-yoon experiences her first clear flashback. She sees herself in traditional clothing, receiving a jade pendant from Yeon beside the water. The memory reveals that their connection began long before their present-day encounter. Yeon quietly tells her that her memories are finally returning.",
+        photos: [
+          {
+            fileName: "047dc9a8832d961820f50260a9542ab5.jpg",
+            url: "047dc9a8832d961820f50260a9542ab5.jpg",
+            fallbackUrl: "https://images.unsplash.com/photo-1578070181910-f1e514afdd08?auto=format&fit=crop&w=1200&q=85",
+            caption: "Frame 01 — Rippling night water illuminated with 'SEOUL MY SOUL' projections beside the stepping stones."
+          },
+          {
+            fileName: "6cbe1fdc36ffee02e074594f5cf9a752.jpg",
+            url: "6cbe1fdc36ffee02e074594f5cf9a752.jpg",
+            fallbackUrl: "https://images.unsplash.com/photo-1538485399081-7191377e8241?auto=format&fit=crop&w=1200&q=85",
+            caption: "Frame 02 — Twilight descending over the willow-lined sunken stream beneath glowing office towers."
+          },
+          {
+            fileName: "f455948418b83bd912805f5304c9df4d.jpg",
+            url: "f455948418b83bd912805f5304c9df4d.jpg",
+            fallbackUrl: "https://images.unsplash.com/photo-1534274988757-a28bf1a57c17?auto=format&fit=crop&w=1200&q=85",
+            caption: "Frame 03 — Golden late-afternoon sunlight skimming the stone embankment where memories awaken."
+          }
+        ]
+      },
+      {
+        id: "05",
+        name: "Changdeokgung",
+        subtitle: "STOP 05 • SECRET GARDEN & ARCHIVES",
+        atmosphere: "Ornate dancheong ceilings, blue-glazed tiles, silent palace corridors.",
+        story: "Determined to uncover the truth, Seo-yoon returns to Changdeokgung Palace and searches through historical records. She discovers a forgotten account of a royal figure named Lee Yeon, who once loved a mysterious woman. A drawing of the jade pendant confirms that Yeon belongs to the Joseon era. But the record also reveals that the woman disappeared into the future.",
+        photos: [
+          {
+            fileName: "a3574089c1993add1b1ff7daba330f4a.jpg",
+            url: "a3574089c1993add1b1ff7daba330f4a.jpg",
+            fallbackUrl: "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1200&q=85",
+            caption: "Frame 01 — Intricate timber brackets and vintage palace chandeliers beneath the royal hall ceiling."
+          },
+          {
+            fileName: "b04ef2d4455f209b8d6455b3b843d99b.jpg",
+            url: "b04ef2d4455f209b8d6455b3b843d99b.jpg",
+            fallbackUrl: "https://images.unsplash.com/photo-1517154421773-0529f29ea451?auto=format&fit=crop&w=1200&q=85",
+            caption: "Frame 02 — Rare blue-glazed roof tiles of Seonjeongjeon Hall gleaming against a clear sky."
+          },
+          {
+            fileName: "a21d180974b7aed0ba6868ccf60fd9b3.jpg",
+            url: "a21d180974b7aed0ba6868ccf60fd9b3.jpg",
+            fallbackUrl: "https://images.unsplash.com/photo-1590559899731-a382839e5549?auto=format&fit=crop&w=1200&q=85",
+            caption: "Frame 03 — Quiet stone stairways and green wooden doors leading toward the royal archives."
+          }
+        ]
+      },
+      {
+        id: "06",
+        name: "Deoksugung",
+        subtitle: "STOP 06 • STONE WALL WALK",
+        atmosphere: "Crisp autumn gold, neoclassical colonnades, reflective fountain water.",
+        story: "As they walk along Deoksugung Stone Wall Road, Seo-yoon finally asks Yeon how long he can stay in the present. He reveals that she once traveled through time and lost all memories of their love. He has waited for her for centuries, but his time in modern Seoul is almost over. Seo-yoon realizes that she may lose him again, just as she is beginning to remember everything.",
+        photos: [
+          {
+            fileName: "ec5c19be1a53d43d3c720ce5a5d3d9fd.jpg",
+            url: "ec5c19be1a53d43d3c720ce5a5d3d9fd.jpg",
+            fallbackUrl: "https://images.unsplash.com/photo-1590559899731-a382839e5549?auto=format&fit=crop&w=1200&q=85",
+            caption: "Frame 01 — Seokjojeon Hall framed through autumn foliage and the central palace fountain."
+          },
+          {
+            fileName: "913d20b854e17cae6d948ec27bf05664.jpg",
+            url: "913d20b854e17cae6d948ec27bf05664.jpg",
+            fallbackUrl: "https://images.unsplash.com/photo-1548115184-bc6544d06a58?auto=format&fit=crop&w=1200&q=85",
+            caption: "Frame 02 — Golden autumn leaves drifting across the lawn beside the spray of the fountain."
+          },
+          {
+            fileName: "552e6aaca7fb8e5500bb6570ed93136d.jpg",
+            url: "552e6aaca7fb8e5500bb6570ed93136d.jpg",
+            fallbackUrl: "https://images.unsplash.com/photo-1617653202545-931490e8d7e7?auto=format&fit=crop&w=1200&q=85",
+            caption: "Frame 03 — Sculpted branches arching over the cobalt fountain pool in late afternoon sun."
+          }
+        ]
+      },
+      {
+        id: "07",
+        name: "N Seoul Tower",
+        subtitle: "STOP 07 • CITY PANORAMA",
+        atmosphere: "Midnight sky, glowing love locks, illuminated pavilion eaves & winter lights.",
+        story: "At N Seoul Tower, Seo-yoon finally remembers their entire love story. Centuries ago, she promised Yeon that she would never forget him. But history seems ready to repeat itself as Yeon begins to disappear. Before leaving, he gives her the jade pendant and asks her to live her life. Months later, Seo-yoon discovers a new message engraved on it: “This time, I’ll wait for you.” The film ends with a mysterious familiar figure appearing near Cheonggyecheon Stream.",
+        photos: [
+          {
+            fileName: "4fdb76c46d28a828a9e24c382735a3f5.jpg",
+            url: "4fdb76c46d28a828a9e24c382735a3f5.jpg",
+            fallbackUrl: "https://images.unsplash.com/photo-1538485399081-7191377e8241?auto=format&fit=crop&w=1200&q=85",
+            caption: "Frame 01 — Seo-yoon at night surrounded by thousands of colorful love locks atop Namsan."
+          },
+          {
+            fileName: "0970045ff3705844634cfe147e958615.jpg",
+            url: "0970045ff3705844634cfe147e958615.jpg",
+            fallbackUrl: "https://images.unsplash.com/photo-1578070181910-f1e514afdd08?auto=format&fit=crop&w=1200&q=85",
+            caption: "Frame 02 — The illuminated octagonal pavilion beneath glowing autumn maples against the night sky."
+          },
+          {
+            fileName: "fca0025e209b1fed35d8c03aa359d309.jpg",
+            url: "fca0025e209b1fed35d8c03aa359d309.jpg",
+            fallbackUrl: "https://images.unsplash.com/photo-1534274988757-a28bf1a57c17?auto=format&fit=crop&w=1200&q=85",
+            caption: "Frame 03 — Winter snowflake and snowman light projections shimmering along the Namsan walkway."
+          }
+        ]
+      }
+    ];
+
+    // Always prioritize fresh default filenames on load (clear any stale localStorage overrides)
+    try {
+      localStorage.removeItem('seoul_journey_places_v3');
+    } catch (e) {}
+    let placesData = JSON.parse(JSON.stringify(DEFAULT_PLACES));
+
+    let activePlaceIdx = 0;
+    let activePhotoIdx = 0;
+
+    // Render the 7 interactive timeline nodes
+    function renderTimeline() {
+      const track = document.getElementById('timelineTrack');
+      track.innerHTML = '';
+
+      placesData.forEach((place, index) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `node-btn group relative z-10 flex md:flex-col items-center md:w-[14.28%] text-left md:text-center focus:outline-none cursor-pointer gap-4 md:gap-0`;
+        btn.setAttribute('aria-label', `Explore ${place.id} ${place.name}`);
+        btn.dataset.index = index;
+
+        btn.innerHTML = `
+          <!-- Double-ring circular marker matching reference -->
+          <div class="outer-ring w-[30px] h-[30px] rounded-full border-[1.5px] border-wine bg-sand flex items-center justify-center transition-all duration-300 shrink-0 md:mb-3.5">
+            <div class="inner-dot w-[15px] h-[15px] rounded-full bg-wine transition-colors duration-300"></div>
+          </div>
+
+          <!-- Number & Place Name -->
+          <div class="flex flex-col md:items-center">
+            <span class="text-[11px] text-stoneMuted tracking-wider mb-0.5 transition-colors group-hover:text-wine">
+              ${place.id}
+            </span>
+            <span class="text-[13px] sm:text-[14px] font-medium text-ink group-hover:text-wine transition-colors">
+              ${place.name}
+            </span>
+          </div>
+
+          <!-- Hover micro-badge (desktop) -->
+          <span class="hidden md:block opacity-0 group-hover:opacity-100 -translate-y-1 group-hover:translate-y-0 transition-all duration-200 mt-1.5 text-[10px] tracking-[0.12em] uppercase text-wine font-medium">
+            View Stills
+          </span>
+        `;
+
+        btn.addEventListener('click', () => openModal(index));
+        track.appendChild(btn);
+      });
+    }
+
+    // Open Lightbox Modal for a specific location
+    function openModal(placeIndex) {
+      activePlaceIdx = placeIndex;
+      activePhotoIdx = 0;
+
+      // Highlight active node on timeline
+      document.querySelectorAll('.node-btn').forEach((el, idx) => {
+        el.classList.toggle('active', idx === placeIndex);
+      });
+
+      updateModalContent();
+
+      const modal = document.getElementById('galleryModal');
+      modal.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    // Update Modal UI with current place & current photo
+    function updateModalContent() {
+      const place = placesData[activePlaceIdx];
+      const photo = place.photos[activePhotoIdx];
+
+      // Update text details
+      document.getElementById('modalSceneEyebrow').textContent = place.subtitle;
+      document.getElementById('modalPlaceTitle').textContent = `${place.id} — ${place.name}`;
+      document.getElementById('modalPhotoCaption').textContent = photo.caption;
+      document.getElementById('modalSceneStory').textContent = place.story;
+      document.getElementById('modalAtmosphereNote').innerHTML = `<span class="font-medium text-ink">Atmosphere:</span> ${place.atmosphere}`;
+      document.getElementById('modalStopIndicator').textContent = `${place.id} / 0${placesData.length}`;
+
+      // Update main image with graceful fallback if local file isn't in same folder yet
+      const mainImg = document.getElementById('modalMainImage');
+      mainImg.classList.remove('gallery-image-fade');
+      void mainImg.offsetWidth; // trigger reflow
+      mainImg.onerror = function() {
+        this.onerror = null;
+        this.src = photo.fallbackUrl || 'https://placehold.co/900x600/2A2522/EBE4D8?text=Seoul+Film+Still';
+      };
+      mainImg.src = photo.url;
+      mainImg.alt = `${place.name} - Still ${activePhotoIdx + 1}`;
+      mainImg.classList.add('gallery-image-fade');
+
+      // Update counter pill
+      const numStr = String(activePhotoIdx + 1).padStart(2, '0');
+      const totalStr = String(place.photos.length).padStart(2, '0');
+      document.getElementById('modalImageCounter').textContent = `STILL ${numStr} / ${totalStr}`;
+
+      // Render clickable thumbnails
+      const thumbsContainer = document.getElementById('modalThumbnails');
+      thumbsContainer.innerHTML = '';
+      place.photos.forEach((p, idx) => {
+        const thumbBtn = document.createElement('button');
+        thumbBtn.type = 'button';
+        thumbBtn.ariaLabel = `Select still ${idx + 1}`;
+        thumbBtn.className = `relative w-16 h-11 rounded-md overflow-hidden border-2 transition-all shrink-0 focus:outline-none ${
+          idx === activePhotoIdx
+            ? 'border-bronze opacity-100 scale-105'
+            : 'border-transparent opacity-50 hover:opacity-85'
+        }`;
+        const thumbImg = document.createElement('img');
+        thumbImg.src = p.url;
+        thumbImg.alt = '';
+        thumbImg.className = 'w-full h-full object-cover';
+        thumbImg.onerror = function() {
+          this.onerror = null;
+          this.src = p.fallbackUrl || `https://placehold.co/160x110/2A2522/EBE4D8?text=0${idx + 1}`;
+        };
+        thumbBtn.appendChild(thumbImg);
+        thumbBtn.onclick = () => {
+          activePhotoIdx = idx;
+          updateModalContent();
+        };
+        thumbsContainer.appendChild(thumbBtn);
+      });
+    }
+
+    // Step through photos inside the current place
+    function stepPhoto(direction) {
+      const total = placesData[activePlaceIdx].photos.length;
+      activePhotoIdx = (activePhotoIdx + direction + total) % total;
+      updateModalContent();
+    }
+
+    // Step through the 7 locations directly inside the modal
+    function stepLocation(direction) {
+      const total = placesData.length;
+      activePlaceIdx = (activePlaceIdx + direction + total) % total;
+      activePhotoIdx = 0;
+
+      document.querySelectorAll('.node-btn').forEach((el, idx) => {
+        el.classList.toggle('active', idx === activePlaceIdx);
+      });
+
+      updateModalContent();
+    }
+
+    // Close Modal
+    function closeModal() {
+      const modal = document.getElementById('galleryModal');
+      modal.classList.remove('is-open');
+      document.body.style.overflow = '';
+
+      document.querySelectorAll('.node-btn').forEach((el) => {
+        el.classList.remove('active');
+      });
+    }
+
+    // Close when clicking backdrop outside modal card
+    function handleBackdropClick(event) {
+      if (event.target.id === 'galleryModal') {
+        closeModal();
+      }
+    }
+
+    // Keyboard navigation (Escape to close, Left/Right arrows for stills)
+    document.addEventListener('keydown', (e) => {
+      const modal = document.getElementById('galleryModal');
+      if (!modal.classList.contains('is-open')) return;
+
+      if (e.key === 'Escape') {
+        closeModal();
+      } else if (e.key === 'ArrowRight') {
+        stepPhoto(1);
+      } else if (e.key === 'ArrowLeft') {
+        stepPhoto(-1);
+      }
+    });
+
+    /* --- Content Studio / Customizer Drawer Logic --- */
+    let isEditorOpen = false;
+
+    function toggleEditorDrawer() {
+      isEditorOpen = !isEditorOpen;
+      const drawer = document.getElementById('editorDrawer');
+      if (isEditorOpen) {
+        populateEditorSelect();
+        loadPlaceIntoEditor();
+        drawer.classList.remove('translate-x-full');
+      } else {
+        drawer.classList.add('translate-x-full');
+      }
+    }
+
+    function populateEditorSelect() {
+      const select = document.getElementById('editorPlaceSelect');
+      select.innerHTML = '';
+      placesData.forEach((p, idx) => {
+        const opt = document.createElement('option');
+        opt.value = idx;
+        opt.textContent = `${p.id} — ${p.name}`;
+        select.appendChild(opt);
+      });
+      select.value = activePlaceIdx;
+    }
+
+    function loadPlaceIntoEditor() {
+      const idx = parseInt(document.getElementById('editorPlaceSelect').value, 10);
+      const place = placesData[idx];
+      document.getElementById('editorStoryInput').value = place.story;
+
+      const list = document.getElementById('editorPhotosList');
+      list.innerHTML = '';
+      place.photos.forEach((photo, pIdx) => {
+        const block = document.createElement('div');
+        block.className = 'p-3.5 rounded-lg bg-white border border-[#E0D8CA] space-y-2.5';
+        block.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-medium uppercase tracking-wider text-wine">Still 0${pIdx + 1}</span>
+            <span class="text-[10px] text-stoneMuted truncate max-w-[190px]" title="${photo.fileName || ''}">${photo.fileName || ''}</span>
+          </div>
+          <div>
+            <label class="block text-[11px] text-stoneMuted mb-1">Replace with Local File</label>
+            <input type="file" accept="image/*" onchange="handleLocalImageFile(event, ${idx}, ${pIdx})" class="block w-full text-xs text-stoneMuted file:mr-2.5 file:py-1 file:px-2.5 file:rounded file:border-0 file:text-[11px] file:font-medium file:bg-sand file:text-wine hover:file:bg-wine hover:file:text-cream cursor-pointer">
+          </div>
+          <div>
+            <label class="block text-[11px] text-stoneMuted mb-1">Image Path / Data URL</label>
+            <input type="text" data-photo-url="${pIdx}" value="${photo.url}" class="w-full rounded border border-[#D6CEC0] px-2.5 py-1.5 text-xs text-ink focus:outline-none focus:border-wine">
+          </div>
+          <div>
+            <label class="block text-[11px] text-stoneMuted mb-1">Photo Caption</label>
+            <input type="text" data-photo-caption="${pIdx}" value="${photo.caption}" class="w-full rounded border border-[#D6CEC0] px-2.5 py-1.5 text-xs text-ink focus:outline-none focus:border-wine">
+          </div>
+        `;
+        list.appendChild(block);
+      });
+    }
+
+    // Compress and embed uploaded local photo into data URL
+    function handleLocalImageFile(event, placeIdx, photoIdx) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxDim = 1200;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+
+          placesData[placeIdx].photos[photoIdx].url = dataUrl;
+          const urlInput = document.querySelector(`[data-photo-url="${photoIdx}"]`);
+          if (urlInput) urlInput.value = dataUrl;
+          saveEditorChanges();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveEditorChanges() {
+      const idx = parseInt(document.getElementById('editorPlaceSelect').value, 10);
+      placesData[idx].story = document.getElementById('editorStoryInput').value;
+
+      const urlInputs = document.querySelectorAll('[data-photo-url]');
+      const capInputs = document.querySelectorAll('[data-photo-caption]');
+
+      urlInputs.forEach((input, pIdx) => {
+        placesData[idx].photos[pIdx].url = input.value.trim() || DEFAULT_PLACES[idx].photos[pIdx].url;
+      });
+      capInputs.forEach((input, pIdx) => {
+        placesData[idx].photos[pIdx].caption = input.value.trim();
+      });
+
+      if (document.getElementById('galleryModal').classList.contains('is-open') && activePlaceIdx === idx) {
+        updateModalContent();
+      }
+
+      const toast = document.getElementById('saveToast');
+      toast.classList.remove('opacity-0');
+      setTimeout(() => toast.classList.add('opacity-0'), 1800);
+    }
+
+    // Directly replace vertical poster or cast portrait on hover-click
+    function replaceSingleCastOrPoster(event, imgElementId) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const imgEl = document.getElementById(imgElementId);
+        if (imgEl) {
+          imgEl.src = e.target.result;
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Export self-contained HTML file with all currently bound images embedded
+    function exportStandaloneHtml() {
+      const clonedDoc = document.documentElement.cloneNode(true);
+      const drawer = clonedDoc.querySelector('#editorDrawer');
+      if (drawer) drawer.classList.add('translate-x-full');
+      const modal = clonedDoc.querySelector('#galleryModal');
+      if (modal) modal.classList.remove('is-open');
+
+      const serializedPlaces = JSON.stringify(placesData, null, 2);
+      const scripts = clonedDoc.querySelectorAll('script');
+      const mainScript = scripts[scripts.length - 1];
+      if (mainScript) {
+        mainScript.textContent = mainScript.textContent.replace(
+          /const DEFAULT_PLACES = \[[\s\S]*?\];/,
+          `const DEFAULT_PLACES = ${serializedPlaces};`
+        );
+      }
+
+      const blob = new Blob(['<!DOCTYPE html>\n' + clonedDoc.outerHTML], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'when-time-finds-you-seoul.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // Batch-match uploaded local files by filename across Hero, Poster, Cast & all 7 Locations
+    function handleBatchLocalBind(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+
+      let matchedCount = 0;
+      const keyVisualTargets = {
+        '8b4f7c1f75c59e2533d61df1e06de4f5.png': 'heroCoverImg',
+        'a45843d874c4fe8a44cae6696bbf89b7_2.jpg': 'verticalPosterImg',
+        'a45843d874c4fe8a44cae6696bbf89b7.jpg': 'verticalPosterImg',
+        '20a07760766b78dda0d89363c7cbed38_2.jpg': 'heroinePortraitImg',
+        '20a07760766b78dda0d89363c7cbed38.jpg': 'heroinePortraitImg',
+        '18285fae73676905c62b0b331085d82a_2.jpg': 'heroPortraitImg',
+        '18285fae73676905c62b0b331085d82a.jpg': 'heroPortraitImg'
+      };
+
+      files.forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const dataUrl = e.target.result;
+
+          // 1. Check Hero Cover, Vertical Poster, and Cast Portraits
+          if (keyVisualTargets[file.name]) {
+            const imgEl = document.getElementById(keyVisualTargets[file.name]);
+            if (imgEl) {
+              imgEl.style.display = '';
+              imgEl.src = dataUrl;
+              if (file.name === '8b4f7c1f75c59e2533d61df1e06de4f5.png') {
+                document.getElementById('heroFallbackArt').classList.add('hidden');
+                document.getElementById('heroFallbackText').classList.add('hidden');
+              }
+              matchedCount++;
+            }
+          }
+
+          // 2. Check all 21 location stills
+          placesData.forEach((place) => {
+            place.photos.forEach((photo) => {
+              if (photo.fileName === file.name) {
+                photo.url = dataUrl;
+                matchedCount++;
+              }
+            });
+          });
+
+          const statusEl = document.getElementById('batchBindStatus');
+          if (statusEl) {
+            statusEl.textContent = `Matched ${matchedCount} photo${matchedCount === 1 ? '' : 's'}!`;
+          }
+          loadPlaceIntoEditor();
+          if (document.getElementById('galleryModal').classList.contains('is-open')) {
+            updateModalContent();
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function resetDefaultData() {
+      placesData = JSON.parse(JSON.stringify(DEFAULT_PLACES));
+      loadPlaceIntoEditor();
+      if (document.getElementById('galleryModal').classList.contains('is-open')) {
+        updateModalContent();
+      }
+    }
+
+    /* --- Interactive Effects for Sections 00, 01, 02 --- */
+    // 1. Spawn gentle floating cherry blossom petals in the Hero Cover
+    function initHeroPetals() {
+      const container = document.getElementById('petalsContainer');
+      if (!container) return;
+      const petalCount = 14;
+      for (let i = 0; i < petalCount; i++) {
+        const petal = document.createElement('span');
+        petal.className = 'petal';
+        const size = 8 + Math.random() * 9;
+        petal.style.width = `${size}px`;
+        petal.style.height = `${size * 0.72}px`;
+        petal.style.left = `${Math.random() * 100}%`;
+        petal.style.animationDuration = `${10 + Math.random() * 10}s`;
+        petal.style.animationDelay = `${-Math.random() * 14}s`;
+        container.appendChild(petal);
+      }
+    }
+
+    // 2. Subtle mouse parallax on Hero Cover & 3D tilt on Story Poster
+    function initInteractiveMotion() {
+      const hero = document.getElementById('heroCover');
+      const heroBg = document.getElementById('heroParallaxBg');
+      if (hero && heroBg) {
+        hero.addEventListener('mousemove', (e) => {
+          const rect = hero.getBoundingClientRect();
+          const relX = (e.clientX - rect.left) / rect.width - 0.5;
+          const relY = (e.clientY - rect.top) / rect.height - 0.5;
+          heroBg.style.transform = `translate3d(${-relX * 16}px, ${-relY * 12}px, 0) scale(1.03)`;
+        });
+        hero.addEventListener('mouseleave', () => {
+          heroBg.style.transform = 'translate3d(0, 0, 0) scale(1)';
+        });
+      }
+
+      const posterCard = document.getElementById('storyPosterCard');
+      if (posterCard) {
+        posterCard.addEventListener('mousemove', (e) => {
+          const rect = posterCard.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          posterCard.style.transform = `rotateY(${x * 9}deg) rotateX(${-y * 9}deg)`;
+        });
+        posterCard.addEventListener('mouseleave', () => {
+          posterCard.style.transform = 'rotateY(0deg) rotateX(0deg)';
+        });
+      }
+    }
+
+    // 3. Toggle expandable memory fragment quotes on Character cards
+    function toggleCharacterQuote(quoteId, btn) {
+      const el = document.getElementById(quoteId);
+      if (!el) return;
+      const isHidden = el.classList.contains('hidden');
+      el.classList.toggle('hidden');
+      btn.textContent = isHidden ? '− Hide Fragment' : '+ Memory Fragment';
+    }
+
+    // 4. IntersectionObserver for smooth scroll-reveal animations
+    function initScrollReveal() {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      document.querySelectorAll('.reveal-on-scroll').forEach((el) => observer.observe(el));
+    }
+
+    // Initialize timeline & interactive sections on load
+    renderTimeline();
+    initHeroPetals();
+    initInteractiveMotion();
+    initScrollReveal();
+  </script>
+</body>
+</html>
